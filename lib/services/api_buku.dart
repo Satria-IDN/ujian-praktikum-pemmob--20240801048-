@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../constants/app_constants.dart';
+import '../config.dart';
 import '../models/book.dart';
 
-class BookApiService {
+class ApiBuku {
   Future<List<Book>> fetchInitialBooks() async {
-    final response = await http.get(Uri.parse(AppConstants.getBooksEndpoint));
+    final response = await http.get(Uri.parse(AppConfig.getBooksUrl));
     if (response.statusCode == 200) {
       final List<dynamic> data = jsonDecode(response.body) as List<dynamic>;
       return data
@@ -16,22 +16,20 @@ class BookApiService {
   }
 
   Future<Book> addBook(Book book) async {
-    final titleWithNim = book.title.contains(AppConstants.studentNim)
+    final titleWithNim = book.title.contains(AppConfig.studentNim)
         ? book.title
-        : '${book.title} - ${AppConstants.studentNim}';
-
-    final payload = {
-      'title': titleWithNim,
-      'author': book.author,
-      'latitude': book.latitude,
-      'longitude': book.longitude,
-      'userId': 1,
-    };
+        : '${book.title} - ${AppConfig.studentNim}';
 
     final response = await http.post(
-      Uri.parse(AppConstants.postBookEndpoint),
+      Uri.parse(AppConfig.postBookUrl),
       headers: {'Content-Type': 'application/json; charset=UTF-8'},
-      body: jsonEncode(payload),
+      body: jsonEncode({
+        'title': titleWithNim,
+        'author': book.author,
+        'latitude': book.latitude,
+        'longitude': book.longitude,
+        'userId': 1,
+      }),
     );
 
     if (response.statusCode == 201 || response.statusCode == 200) {
@@ -46,9 +44,7 @@ class BookApiService {
   }
 
   Future<bool> deleteBook(int id) async {
-    final response = await http.delete(
-      Uri.parse(AppConstants.deleteBookEndpoint(id)),
-    );
+    final response = await http.delete(Uri.parse(AppConfig.deleteBookUrl(id)));
     return response.statusCode == 200 || response.statusCode == 204;
   }
 }

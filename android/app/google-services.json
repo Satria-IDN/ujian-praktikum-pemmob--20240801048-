@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "456099941232",
+    "project_id": "katalog-buku-20240801048",
+    "storage_bucket": "katalog-buku-20240801048.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:456099941232:android:0b8202fde3bae6a252ddb5",
+        "android_client_info": {
+          "package_name": "com.example.ujian_praktikum"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKzh7XIBZgGFAL07Jj9dcbBkwqt3qq-2E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

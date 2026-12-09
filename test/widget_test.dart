@@ -1,30 +1,44 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:ujian_praktikum/main.dart';
+import 'package:ujian_praktikum/config.dart';
+import 'package:ujian_praktikum/l10n/app_localizations.dart';
+import 'package:ujian_praktikum/models/book.dart';
+import 'package:ujian_praktikum/pages/halaman_katalog.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets(
+    'AppBar menampilkan NIM 20240801048 dan tombol tambah buku tersedia',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('id'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: HalamanKatalog(
+            isDarkMode: false,
+            currentLocale: const Locale('id'),
+            onToggleTheme: () {},
+            onChangeLocale: (_) {},
+            initialBooks: const [
+              Book(
+                id: 1,
+                title: 'Laskar Pelangi - 20240801048',
+                author: 'Andrea Hirata',
+                isRead: false,
+              ),
+            ],
+          ),
+        ),
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      expect(
+        find.text('Katalog Buku - ${AppConfig.studentNim}'),
+        findsOneWidget,
+      );
+      expect(find.byType(FloatingActionButton), findsOneWidget);
+      expect(find.byIcon(Icons.add), findsOneWidget);
+    },
+  );
 }

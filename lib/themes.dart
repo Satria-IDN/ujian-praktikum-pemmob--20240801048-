@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
-  AppTheme._();
-
   static const Color primaryIndigo = Color(0xFF3F51B5);
   static const Color secondaryBlue = Color(0xFF1E88E5);
 
